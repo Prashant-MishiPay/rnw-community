@@ -13,7 +13,7 @@ import type { AndroidPaymentData } from '../../@standard/android/response/androi
 import type { AndroidPaymentMethodToken } from '../../@standard/android/response/android-payment-method-token';
 import type { AndroidRawPaymentMethodToken } from '../../@standard/android/response/android-raw-payment-method-token';
 import type { AndroidSignedKey } from '../../@standard/android/response/android-signed-key';
-import type { AndroidSignedMessage } from '../../@standard/android/response/android-signed-message';
+import { emptyAndroidSignedMessage, type AndroidSignedMessage } from '../../@standard/android/response/android-signed-message';
 import type { PaymentResponseAddressInterface } from '../../interface/payment-response-address.interface';
 
 export class AndroidPaymentResponse extends PaymentResponse {
@@ -54,12 +54,12 @@ export class AndroidPaymentResponse extends PaymentResponse {
             intermediateSigningKey: {
                 ...(isDefined(parsedToken.intermediateSigningKey)
                     ? {
-                          ...parsedToken.intermediateSigningKey,
-                          signedKey: JSON.parse(parsedToken.intermediateSigningKey.signedKey) as AndroidSignedKey,
-                      }
+                        ...parsedToken.intermediateSigningKey,
+                        signedKey: JSON.parse(parsedToken.intermediateSigningKey.signedKey) as AndroidSignedKey,
+                    }
                     : emptyAndroidIntermediateSigningKey),
             },
-            signedMessage: JSON.parse(parsedToken.signedMessage) as AndroidSignedMessage,
+            signedMessage: parsedToken.signedMessage ? JSON.parse(parsedToken.signedMessage) as AndroidSignedMessage : emptyAndroidSignedMessage,
         };
     }
 
@@ -79,9 +79,9 @@ export class AndroidPaymentResponse extends PaymentResponse {
     private static parseCardInfo(androidCardInfo: AndroidCardInfo): AndroidCardInfo {
         return {
             ...emptyAndroidCardInfo,
-            cardNetwork: androidCardInfo.cardNetwork,
-            cardDetails: androidCardInfo.cardDetails,
-            assuranceDetails: androidCardInfo.assuranceDetails,
+            cardNetwork: androidCardInfo?.cardNetwork,
+            cardDetails: androidCardInfo?.cardDetails,
+            assuranceDetails: androidCardInfo?.assuranceDetails,
         };
     }
 }
