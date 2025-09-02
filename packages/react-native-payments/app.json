@@ -1,0 +1,8 @@
+{
+  "android": {
+    "package": "com.prashantcit.rnwcommunityreactnativepayments"
+  },
+  "ios": {
+    "bundleIdentifier": "com.prashantcit.rnwcommunityreactnativepayments"
+  }
+}

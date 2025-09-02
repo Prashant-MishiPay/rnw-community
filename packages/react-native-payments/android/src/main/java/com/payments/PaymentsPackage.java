@@ -23,6 +23,13 @@ public class PaymentsPackage extends TurboReactPackage {
   }
 
   @Override
+public List<ViewManager> createViewManagers(ReactApplicationContext reactContext) {
+    return Arrays.<ViewManager>asList(
+        new GooglePayButtonViewManager()
+    );
+}
+
+  @Override
   public ReactModuleInfoProvider getReactModuleInfoProvider() {
     return () -> {
       final Map<String, ReactModuleInfo> moduleInfos = new HashMap<>();
